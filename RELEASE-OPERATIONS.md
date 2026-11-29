@@ -72,6 +72,15 @@ Apply-GatewayRelease.ps1の既定はDescribe、Inspectは読み取り専用で�
 
 busy、不明所有権、hash／schema差分、起動／health失敗、不完全receiptはHOLDとなり現状を保持します。Gatewayは停止したままの場合があります。旧runtime／設定／DBの自動復元や2回目の起動はありません。このscriptは推論、Slack投稿、元要求、Host認証迂回を送信しません。
 
+<a id="brain-cutover-preflight"></a>
+## Brainも切り替える場合の事前検査
+
+Brainを含む別承認の切替では、停止前に以下を検証します。
+
+- `brain.process.json` の `startedTicks` は、同じPIDの `Get-Process` で取得した `StartTime.ToUniversalTime().Ticks` と厳密に照合します。記録と照合で同じ時刻取得方法を使います。CIMの `Win32_Process.CreationDate` は別の観測値として同じ方法で取得した値どうしを比較します。listenerのPID、実行ファイル、コマンドライン、所有者SID、Brainソースとdata rootも確認し、不一致や不明点があれば停止前に保留します。
+- 一回限りの起動スクリプトが `Manage-LocalBrain.ps1` を検証する場合、期待するSHA-256は承認対象のmanifestに記録されている値を使用します。期待値が64桁の16進数であることと、配備する実ファイルのSHA-256との完全一致を、起動スクリプトと同じ判定で停止前に確認します。隔離環境で、正しい値を受理し、値の誤記やファイルの改変を拒否することを確認します。
+- 新版のBrain起動が失敗した場合は、新規受付を保留したまま、実行記録、タスク状態、起動の予約・実行証跡、listenerを照合します。復旧操作は現状と対象を確認し、修正した手順に対する新しい保守承認を得て実行します。復旧後はBrainの実行元・ヘルスと既存データを確認してから受付を再開します。
+
 <a id="gitmain-synchronization-and-cleanup"></a>
 ## Git／main同期と整理
 
