@@ -1,0 +1,876 @@
+{
+  "clientRepository": "https://github.com/ishikawa-moto/LocalLLM_Client",
+  "clientBase": "68a078bf6cc8f83dc6ff65700bf394a326494485",
+  "source": "PC70 Slack OCR receiver R470",
+  "files": [
+    {
+      "path": "dotnet/LocalBrain.ClientHost/AgentV2/AgentTaskRequest.cs",
+      "origin": "client",
+      "eol": "exact",
+      "sha256": "bd6b8ccc371518f594fdbb59035e14ab6c11007015090c3cfc134a77d99851cb"
+    },
+    {
+      "path": "dotnet/LocalBrain.ClientHost/AgentV2/AgentTaskRunner.cs",
+      "origin": "overlay",
+      "sha256": "ae13ba94d605cb5d30a4e64a513206a66acca69862e8be1dcf4944ac28d70b14"
+    },
+    {
+      "path": "dotnet/LocalBrain.ClientHost/AgentV2/AgentV2Commands.cs",
+      "origin": "overlay",
+      "sha256": "e991c3aa2469d01174d4b9dc38d45e4bd636092091fc73cee8639dce6ac6fbb6"
+    },
+    {
+      "path": "dotnet/LocalBrain.ClientHost/AgentV2/AgentV2McpServer.cs",
+      "origin": "client",
+      "eol": "exact",
+      "sha256": "7265f2c6e6994f5d8e59ad1c935e932fc0d3d64e457badabeb9a8aaa99a060a2"
+    },
+    {
+      "path": "dotnet/LocalBrain.ClientHost/AgentV2/AttemptStartingState.cs",
+      "origin": "client",
+      "eol": "exact",
+      "sha256": "6501816231eafe0bc10d6e7c498c07ab733573d39077ee2fb50a05fdaf1a4157"
+    },
+    {
+      "path": "dotnet/LocalBrain.ClientHost/AgentV2/AutomaticCompletion.cs",
+      "origin": "client",
+      "eol": "exact",
+      "sha256": "e64c2e65cb70ad3dc6a38a053faaafbed2e91bb98b0f435ccaf48240213be0a0"
+    },
+    {
+      "path": "dotnet/LocalBrain.ClientHost/AgentV2/AutomaticDecisionPolicy.cs",
+      "origin": "client",
+      "eol": "exact",
+      "sha256": "3e3a4f9822c03846b69f2e2bea95cee9f9b34da584172d89c33a0ef6154777d7"
+    },
+    {
+      "path": "dotnet/LocalBrain.ClientHost/AgentV2/CanonicalDecisionAdoption.cs",
+      "origin": "client",
+      "eol": "exact",
+      "sha256": "f47c9c5337dbb72080d5698849396c571c9d4abd859da948e640c6ca192bc4ab"
+    },
+    {
+      "path": "dotnet/LocalBrain.ClientHost/AgentV2/CanonicalEgress.cs",
+      "origin": "client",
+      "eol": "exact",
+      "sha256": "3e04bef72108e176c9e8a64f845c59923b0f09854277d2f4b40a276867120f3b"
+    },
+    {
+      "path": "dotnet/LocalBrain.ClientHost/AgentV2/CanonicalLearning.cs",
+      "origin": "client",
+      "eol": "exact",
+      "sha256": "f094944552e1dbdf1a7efe27017b46f018c07fd672aa87c050b30a6dcea167a1"
+    },
+    {
+      "path": "dotnet/LocalBrain.ClientHost/AgentV2/CanonicalStore.cs",
+      "origin": "client",
+      "eol": "exact",
+      "sha256": "c8bdb2840b837ab91a30888a7e7f694a6535c91ca0513760d33dcae1505d9d6b"
+    },
+    {
+      "path": "dotnet/LocalBrain.ClientHost/AgentV2/CanonicalValidationPolicy.cs",
+      "origin": "client",
+      "eol": "exact",
+      "sha256": "d7d86d33418a4eea34c1ef02e4fade200ee40a196e744c79c426e0cc29b6970d"
+    },
+    {
+      "path": "dotnet/LocalBrain.ClientHost/AgentV2/CanonicalValidationRescue.cs",
+      "origin": "client",
+      "eol": "exact",
+      "sha256": "14938919830b55cbd3babc0645700b7a7216cba8bf651686674a2d8f64234c6e"
+    },
+    {
+      "path": "dotnet/LocalBrain.ClientHost/AgentV2/ContextTelemetryState.cs",
+      "origin": "client",
+      "eol": "exact",
+      "sha256": "a5501c965255dae321929564b1fd6bb2ef7525a2e73a0f09f13fb40014dc2b5c"
+    },
+    {
+      "path": "dotnet/LocalBrain.ClientHost/AgentV2/CopilotReviewer.cs",
+      "origin": "client",
+      "eol": "exact",
+      "sha256": "e8efdeb02cade91a8a5b65e625be0087403d1ceec373c633291d61076544848b"
+    },
+    {
+      "path": "dotnet/LocalBrain.ClientHost/AgentV2/DecisionAdoption.cs",
+      "origin": "client",
+      "eol": "exact",
+      "sha256": "ac5e9a66727d33970505a1ff168e9d940d5e6703491cb5657280887f737e0f11"
+    },
+    {
+      "path": "dotnet/LocalBrain.ClientHost/AgentV2/DecisionAdoptionWorkspace.cs",
+      "origin": "client",
+      "eol": "exact",
+      "sha256": "a9ff0fe7483885adf069c96d9ac4486f6130d35984b4005529451b1185c74f6a"
+    },
+    {
+      "path": "dotnet/LocalBrain.ClientHost/AgentV2/DecisionAutomation.cs",
+      "origin": "client",
+      "eol": "exact",
+      "sha256": "e15b9175f1e96ed4f65f4c8277eb5d1b80edb45b470809ca6cb886bf8c1f8f93"
+    },
+    {
+      "path": "dotnet/LocalBrain.ClientHost/AgentV2/DecisionNativeConfirmation.cs",
+      "origin": "client",
+      "eol": "exact",
+      "sha256": "d43046d270e243cf2eb18a591b1c103dc4894c4abb8adda260972335d0b61753"
+    },
+    {
+      "path": "dotnet/LocalBrain.ClientHost/AgentV2/DecisionReviewAuthorization.cs",
+      "origin": "client",
+      "eol": "exact",
+      "sha256": "4a12031f8e975c7b6cbf2bbc92fb329ae5f600552706a0db50c2d7651833a7ef"
+    },
+    {
+      "path": "dotnet/LocalBrain.ClientHost/AgentV2/DifferentialLearning.cs",
+      "origin": "client",
+      "eol": "exact",
+      "sha256": "35764fb36d5aa8d0dad35583e830719adeb2096ff8080cf08649d40ba8819125"
+    },
+    {
+      "path": "dotnet/LocalBrain.ClientHost/AgentV2/ExternalClaimVerification.cs",
+      "origin": "client",
+      "eol": "exact",
+      "sha256": "e7bbaa0e957a0f7f4c68c8bd02e6ec98b48db82e886e27740294e98a8b6c21ed"
+    },
+    {
+      "path": "dotnet/LocalBrain.ClientHost/AgentV2/ExternalReferenceCorpus.cs",
+      "origin": "client",
+      "eol": "exact",
+      "sha256": "c3320a6a20116150994b240abadd034a897529360eef25be967e29f8efb33409"
+    },
+    {
+      "path": "dotnet/LocalBrain.ClientHost/AgentV2/ExternalReferenceLearning.cs",
+      "origin": "client",
+      "eol": "exact",
+      "sha256": "53b9188f7843e6314768692287bb08f9642848131ad0506a42260c27d1a58eec"
+    },
+    {
+      "path": "dotnet/LocalBrain.ClientHost/AgentV2/ExternalReviewCoordinator.cs",
+      "origin": "client",
+      "eol": "exact",
+      "sha256": "f05d63a2b5ae0fbbf5abfbe7217b26a5e57615ca09d84067dc6bb8134f06ca76"
+    },
+    {
+      "path": "dotnet/LocalBrain.ClientHost/AgentV2/GitEvidence.cs",
+      "origin": "client",
+      "eol": "exact",
+      "sha256": "ccfba6f6f1d03f990647b9d193cb506fe9fd73c86529d0c49aabde5faabfa485"
+    },
+    {
+      "path": "dotnet/LocalBrain.ClientHost/AgentV2/HighRiskApproval.cs",
+      "origin": "client",
+      "eol": "exact",
+      "sha256": "2d80ededdf6ca44fa14222d4445ed5c3e240b00164eb4f2b815a4e28c10887f5"
+    },
+    {
+      "path": "dotnet/LocalBrain.ClientHost/AgentV2/HostDecisionTransport.cs",
+      "origin": "client",
+      "eol": "exact",
+      "sha256": "9d912ff7f6280d880e0591c3737a964e92ad46ef419dc2d09d6a6eeb5a502a15"
+    },
+    {
+      "path": "dotnet/LocalBrain.ClientHost/AgentV2/HostEgress.cs",
+      "origin": "client",
+      "eol": "exact",
+      "sha256": "7666db758937de61ffbf414bdff934167b780f2e0313e0e07a49b47b4f3c50d1"
+    },
+    {
+      "path": "dotnet/LocalBrain.ClientHost/AgentV2/HostPersonalValidation.cs",
+      "origin": "client",
+      "eol": "exact",
+      "sha256": "1fc8c0ec402d2a0ee3614e87d6f62a1c93730f70864ae5ef8c2d4318a5efa158"
+    },
+    {
+      "path": "dotnet/LocalBrain.ClientHost/AgentV2/HostRescue.cs",
+      "origin": "client",
+      "eol": "exact",
+      "sha256": "fd1da9b95bf4e90ee92401f944698e9130f28387f824b425cd509464b25969b4"
+    },
+    {
+      "path": "dotnet/LocalBrain.ClientHost/AgentV2/HostTaskJournal.cs",
+      "origin": "overlay",
+      "sha256": "b59429a7abdfae12bf404cffaa77d4772dcb0a7c689aacc5d007f047ecb44a87"
+    },
+    {
+      "path": "dotnet/LocalBrain.ClientHost/AgentV2/HostValidationCleanup.cs",
+      "origin": "client",
+      "eol": "exact",
+      "sha256": "eacf1c61111ce7e9766759e36cee58225b0d317d0e52066418f6deeb98f1c744"
+    },
+    {
+      "path": "dotnet/LocalBrain.ClientHost/AgentV2/HostValidationInputLease.cs",
+      "origin": "client",
+      "eol": "exact",
+      "sha256": "f22fa9d10e936216f47cdb4b1a798e49ae23d7e69d05555503145128efb53f4f"
+    },
+    {
+      "path": "dotnet/LocalBrain.ClientHost/AgentV2/HostValidationIsolation.cs",
+      "origin": "client",
+      "eol": "exact",
+      "sha256": "da87b1a442f6ac7669007fdd18ba52a2818fa85434366a5d310f7bdd86a06658"
+    },
+    {
+      "path": "dotnet/LocalBrain.ClientHost/AgentV2/HostValidationPolicy.cs",
+      "origin": "client",
+      "eol": "exact",
+      "sha256": "cc46987eb8a788518dd13d8776b01024c83c885b0b3dcbcff6c0eda2b6b910e9"
+    },
+    {
+      "path": "dotnet/LocalBrain.ClientHost/AgentV2/HostValidationProfileRegistry.cs",
+      "origin": "client",
+      "eol": "exact",
+      "sha256": "71b16d929ce070633c498d6a780d596f051d2d273e236d787706fc70a36b5271"
+    },
+    {
+      "path": "dotnet/LocalBrain.ClientHost/AgentV2/HostValidationProfileStorage.cs",
+      "origin": "client",
+      "eol": "exact",
+      "sha256": "87f1cad72065648d7a1400fc98b3a0cc7b49f7a03c8f23e981d1bd513f5cefd9"
+    },
+    {
+      "path": "dotnet/LocalBrain.ClientHost/AgentV2/HostValidationRegistration.cs",
+      "origin": "client",
+      "eol": "exact",
+      "sha256": "e7f307f28781998b89ea8e8083e42c80d8b120a5ac2315c232599d197a00c983"
+    },
+    {
+      "path": "dotnet/LocalBrain.ClientHost/AgentV2/HostValidationStorage.cs",
+      "origin": "client",
+      "eol": "exact",
+      "sha256": "0ad02d4df86fb3449f58212a418b2a036b681e7c524e47417811321e4040629d"
+    },
+    {
+      "path": "dotnet/LocalBrain.ClientHost/AgentV2/HumanLearning.cs",
+      "origin": "client",
+      "eol": "exact",
+      "sha256": "eaeefa97de48d5ad8eb9dd9ebf54daae69aefd83ea6748a5f26c9799850b4c34"
+    },
+    {
+      "path": "dotnet/LocalBrain.ClientHost/AgentV2/InvestigationRunner.cs",
+      "origin": "client",
+      "eol": "exact",
+      "sha256": "a6d2ca38e458e3dc5f393ee8ff29f41f4e4a18533cba678c9cc3d35cfc904e53"
+    },
+    {
+      "path": "dotnet/LocalBrain.ClientHost/AgentV2/JsonlWorker.cs",
+      "origin": "client",
+      "eol": "exact",
+      "sha256": "a8ba1a34a902f1b188db7ad0602ec67558b799749d6d8cdd54e24cd80b784db5"
+    },
+    {
+      "path": "dotnet/LocalBrain.ClientHost/AgentV2/ManagedRelayPermit.cs",
+      "origin": "client",
+      "eol": "exact",
+      "sha256": "a88545f1df70d368b46e52e5afb600e3c0a8bb4bcedf3b9122589a77ef0df2ce"
+    },
+    {
+      "path": "dotnet/LocalBrain.ClientHost/AgentV2/ModelRelay.cs",
+      "origin": "client",
+      "eol": "exact",
+      "sha256": "dffc7fca440346b7a5712b41d9d5154713f01b660f78c30b9f7496e89cc60f17"
+    },
+    {
+      "path": "dotnet/LocalBrain.ClientHost/AgentV2/PiRpcRunner.cs",
+      "origin": "client",
+      "eol": "exact",
+      "sha256": "5f529ae9f99ec61660441c4d70b7ceeff246fc76c4e94b1c5affd75dd86e1f27"
+    },
+    {
+      "path": "dotnet/LocalBrain.ClientHost/AgentV2/ProgressTracker.cs",
+      "origin": "client",
+      "eol": "exact",
+      "sha256": "b12c3d8f8f8d3abee22945930a34eb8c88d6a39f730631c1a7aff2ecc66e216a"
+    },
+    {
+      "path": "dotnet/LocalBrain.ClientHost/AgentV2/RescueInput.cs",
+      "origin": "client",
+      "eol": "exact",
+      "sha256": "5224dd61de0f863a77ca05e7b3e23c80cb8262251a2522647b5b02967338c2fa"
+    },
+    {
+      "path": "dotnet/LocalBrain.ClientHost/AgentV2/RescueRouting.cs",
+      "origin": "client",
+      "eol": "exact",
+      "sha256": "ea90c6c96d9d6f3aa8b9fa4321882082d3e77d1eeb1752401114927f9d849099"
+    },
+    {
+      "path": "dotnet/LocalBrain.ClientHost/AgentV2/ReviewQualification.cs",
+      "origin": "client",
+      "eol": "exact",
+      "sha256": "f821af439f74d47dad927221428e64b0835f0a0b32eaf845f2e131f309e14d0a"
+    },
+    {
+      "path": "dotnet/LocalBrain.ClientHost/AgentV2/ReviewerCli.cs",
+      "origin": "client",
+      "eol": "exact",
+      "sha256": "33fd4769d60b01f015a7c8c8041d9c5318b7eefcdd07a79a1dcb2eac5def551d"
+    },
+    {
+      "path": "dotnet/LocalBrain.ClientHost/AgentV2/ReviewerCopilotAcp.cs",
+      "origin": "client",
+      "eol": "exact",
+      "sha256": "2d5c47d8ed0878b37256e087bb324439ce7936e290f8ac9a942ca2ff4a21dff1"
+    },
+    {
+      "path": "dotnet/LocalBrain.ClientHost/AgentV2/ReviewerEvidence.cs",
+      "origin": "client",
+      "eol": "exact",
+      "sha256": "33f718f445b23a466c4035b67f467250e5954a6a10e359dbac608e5b4b416fb3"
+    },
+    {
+      "path": "dotnet/LocalBrain.ClientHost/AgentV2/ReviewerRouting.cs",
+      "origin": "client",
+      "eol": "exact",
+      "sha256": "877c118d63231784e68536dea789d621c2e972b0776bd5af349794e1b79218c5"
+    },
+    {
+      "path": "dotnet/LocalBrain.ClientHost/AgentV2/RunnerMcpScope.cs",
+      "origin": "client",
+      "eol": "exact",
+      "sha256": "07f61af318c2b79057fabaf3e80778a36efb3947f3dee30cde2cb0edbd259c5a"
+    },
+    {
+      "path": "dotnet/LocalBrain.ClientHost/AgentV2/SecondBrainEvidence.cs",
+      "origin": "client",
+      "eol": "exact",
+      "sha256": "b35ef2b75f86a55743e5bb04828d39e6158e5d06d070d65e7e7423815d1bc974"
+    },
+    {
+      "path": "dotnet/LocalBrain.ClientHost/AgentV2/SideEffectGate.cs",
+      "origin": "overlay",
+      "sha256": "e90f897e24f90dbd9ccae4cfa9cd22733b3041743de84a74cb6cb118e22428cb"
+    },
+    {
+      "path": "dotnet/LocalBrain.ClientHost/AgentV2/SolEgressRelay.cs",
+      "origin": "client",
+      "eol": "exact",
+      "sha256": "358188e0d009f4b2a01b9cc184eb73b91f5fb371b3664d589edb432382820936"
+    },
+    {
+      "path": "dotnet/LocalBrain.ClientHost/AgentV2/SolReviewer.cs",
+      "origin": "client",
+      "eol": "exact",
+      "sha256": "2cd669cdf52d10aa2eb9d28dad76f526c1a3b751cce1d0471d87d91bc0123a57"
+    },
+    {
+      "path": "dotnet/LocalBrain.ClientHost/AgentV2/SupervisorDecision.cs",
+      "origin": "client",
+      "eol": "exact",
+      "sha256": "c9c6cbc6b9d03ec08dea6b692a7dc5b865900921e3691f0110f36558a8b14704"
+    },
+    {
+      "path": "dotnet/LocalBrain.ClientHost/AgentV2/TaskAgentCoordinator.cs",
+      "origin": "client",
+      "eol": "exact",
+      "sha256": "d94e180ee5494bacbbec85128ea0b0e642660a329de7543ddb577d11dca92be6"
+    },
+    {
+      "path": "dotnet/LocalBrain.ClientHost/AgentV2/TaskCommandAuthorization.cs",
+      "origin": "client",
+      "eol": "exact",
+      "sha256": "866e376fa0b2d6904079340aa2f209a3523cbafd64c87464e9e50f2c15cc6314"
+    },
+    {
+      "path": "dotnet/LocalBrain.ClientHost/AgentV2/TaskCommandContract.cs",
+      "origin": "client",
+      "eol": "exact",
+      "sha256": "c3616ad85e85aa6d0bd7c9420900c89417833ffc6451eba0df08b1a61e1e3a46"
+    },
+    {
+      "path": "dotnet/LocalBrain.ClientHost/AgentV2/TaskCommandGate.cs",
+      "origin": "overlay",
+      "sha256": "e5a5710ef1274031aa98612f92911af414cf451370754db3248edb45a9231c0c"
+    },
+    {
+      "path": "dotnet/LocalBrain.ClientHost/AgentV2/TaskMemoryEpoch.cs",
+      "origin": "client",
+      "eol": "exact",
+      "sha256": "aa4e34b0860cc66d7c5abed068511c10fcf77ddd8be34b4562990004420fbe75"
+    },
+    {
+      "path": "dotnet/LocalBrain.ClientHost/AgentV2/TaskMemoryQ8.cs",
+      "origin": "client",
+      "eol": "exact",
+      "sha256": "2a043d672653bccb990a9ffa9bb5ad5dd7311922ade52aef43a1ae25ad156a7e"
+    },
+    {
+      "path": "dotnet/LocalBrain.ClientHost/AgentV2/TaskMemoryRetrieval.cs",
+      "origin": "client",
+      "eol": "exact",
+      "sha256": "6362d8d40acac35f1e9cfb6769c451ec2bb9cc67759252b4dbf6d59998ed21d0"
+    },
+    {
+      "path": "dotnet/LocalBrain.ClientHost/AgentV2/TaskMemorySelection.cs",
+      "origin": "client",
+      "eol": "exact",
+      "sha256": "66d7e42b66dd8794e7c502d362104971fe3a488869a6068e23da1ef8b359fd19"
+    },
+    {
+      "path": "dotnet/LocalBrain.ClientHost/AgentV2/TaskWriteScope.cs",
+      "origin": "client",
+      "eol": "exact",
+      "sha256": "0d54f8142c4058f64453cadec57f216739fa74f3ac9d70fc67637afd30cf2f69"
+    },
+    {
+      "path": "dotnet/LocalBrain.ClientHost/AgentV2/TelemetryRecorder.cs",
+      "origin": "client",
+      "eol": "exact",
+      "sha256": "8b21fa15ac6efa4d464975f98b498e75981904b46249c13be3fa22353c540a25"
+    },
+    {
+      "path": "dotnet/LocalBrain.ClientHost/AgentV2/ToolRouter.cs",
+      "origin": "client",
+      "eol": "exact",
+      "sha256": "3c676f12528d5201c048223ca3fb40a88bc914e24ff315d08b430205697f732a"
+    },
+    {
+      "path": "dotnet/LocalBrain.ClientHost/AgentV2/ValidationGate.cs",
+      "origin": "client",
+      "eol": "exact",
+      "sha256": "1194084db2fd4833394eb1144c654fb3617152bf2878e6321d9389048d53ba3b"
+    },
+    {
+      "path": "dotnet/LocalBrain.ClientHost/AgentV2/WindowsChildJob.cs",
+      "origin": "overlay",
+      "sha256": "79b19c47743dbc633f5352cfa232b2c675bf4a161ff1c281af436692b80a4589"
+    },
+    {
+      "path": "dotnet/LocalBrain.ClientHost/AgentV2/WindowsIsolationNative.cs",
+      "origin": "client",
+      "eol": "exact",
+      "sha256": "46e3ae2de6ffc7343cafa73f4a3c67ceba718d89d7052382ecd0e3027b99859a"
+    },
+    {
+      "path": "dotnet/LocalBrain.ClientHost/AgentV2/WorkspaceWriter.cs",
+      "origin": "overlay",
+      "sha256": "f10d1f6be09ad6b4c62ad58cb81c6d45b31827421d7f09c1cb1492de5904ac44"
+    },
+    {
+      "path": "dotnet/LocalBrain.ClientHost/AgentV2/WslWorkspace.cs",
+      "origin": "client",
+      "eol": "exact",
+      "sha256": "cac98207c95d32497cb9c6755387cad5c7ea8e8a0879f50dd93505ab5eb8e4c2"
+    },
+    {
+      "path": "dotnet/LocalBrain.ClientHost/AgentV3/ArchiveInspection.cs",
+      "origin": "client",
+      "eol": "exact",
+      "sha256": "3e326acaa1a7a7211bd54dba0a3b6b90709a25f33d70d64452ce1fa47a9258fb"
+    },
+    {
+      "path": "dotnet/LocalBrain.ClientHost/AgentV3/GatewayTaskNotice.cs",
+      "origin": "client",
+      "eol": "exact",
+      "sha256": "4f8d494928212ba34db0398b4fb7aa0d5b82d0c2e12cd0f7aa1a73c098bb1e88"
+    },
+    {
+      "path": "dotnet/LocalBrain.ClientHost/AgentV3/PiCanonicalTurn.cs",
+      "origin": "client",
+      "eol": "exact",
+      "sha256": "1fb5f8587769782b094cc7dbf63f68636bce9de13a873d5300da67316a772b2f"
+    },
+    {
+      "path": "dotnet/LocalBrain.ClientHost/AgentV3/PiHostModelBroker.cs",
+      "origin": "client",
+      "eol": "exact",
+      "sha256": "2a1d1635a5cb04f32f7d800c5bdf86330e9fbb5239ccc1910d82c988207f2283"
+    },
+    {
+      "path": "dotnet/LocalBrain.ClientHost/AgentV3/PiHostRunner.cs",
+      "origin": "overlay",
+      "sha256": "76309a46c8dc58008eaa1b8ac7b9295e0d8ff256d7c6b4c77e2d1292e48da8b3"
+    },
+    {
+      "path": "dotnet/LocalBrain.ClientHost/AgentV3/PiJsonlReader.cs",
+      "origin": "client",
+      "eol": "exact",
+      "sha256": "70698395c06b8174131299c62365ceefc02c8ed08a3808b69c781f55f1d045b3"
+    },
+    {
+      "path": "dotnet/LocalBrain.ClientHost/AgentV3/PiRpcTurn.cs",
+      "origin": "client",
+      "eol": "exact",
+      "sha256": "87779819703ff2085f193e832b72c743d9dd1c0e17d0303b53e38df9134b5b2b"
+    },
+    {
+      "path": "dotnet/LocalBrain.ClientHost/AgentV3/PiRunOutcome.cs",
+      "origin": "client",
+      "eol": "exact",
+      "sha256": "5713c2c8d6231833081f2570bf3da531811389133d2ac705485b85f8bef698f6"
+    },
+    {
+      "path": "dotnet/LocalBrain.ClientHost/AgentV3/V3ScopeControl.cs",
+      "origin": "client",
+      "eol": "exact",
+      "sha256": "bdf53467ddc9343d16b3a39e451adc9941de79249e4fcbe1c654751319397967"
+    },
+    {
+      "path": "dotnet/LocalBrain.ClientHost/Audit.cs",
+      "origin": "client",
+      "eol": "exact",
+      "sha256": "74983cfcf8b3df3b809e292fb5c977ddb81e158e775e603f21af503baf3fba77"
+    },
+    {
+      "path": "dotnet/LocalBrain.ClientHost/Bridge.cs",
+      "origin": "client",
+      "eol": "exact",
+      "sha256": "25050922820d18b2953f351fbe8ec8abd79315a1f26022b6a2c5a8d4fe0855eb"
+    },
+    {
+      "path": "dotnet/LocalBrain.ClientHost/Chat/SlackOcrWorker.cs",
+      "origin": "client",
+      "eol": "exact",
+      "sha256": "811b6a336fdd0bc70a2293cda7d1045c203c32ed6ddef85ff41da8fa9c5489cd"
+    },
+    {
+      "path": "dotnet/LocalBrain.ClientHost/ChatOcrRelay.cs",
+      "origin": "client",
+      "eol": "exact",
+      "sha256": "d9504cdfdbda5642cf8ee325862e6908b113e3e62f3149abda733690d911f974"
+    },
+    {
+      "path": "dotnet/LocalBrain.ClientHost/ClientConfig.cs",
+      "origin": "overlay",
+      "sha256": "d46c51cd8d02079d1abff0aace04058211e02f8fa2b7486dfc5124870a0d93c3"
+    },
+    {
+      "path": "dotnet/LocalBrain.ClientHost/Confirm-DecisionReaffirmation.ps1",
+      "origin": "client",
+      "eol": "exact",
+      "sha256": "f7cfc5e6e2fc8bfb2cd464fd9424638d13517d2e2c11f1dbf8f3ed5c73911a04"
+    },
+    {
+      "path": "dotnet/LocalBrain.ClientHost/Confirm-TaskCommands.ps1",
+      "origin": "client",
+      "eol": "exact",
+      "sha256": "69253c821b2309123c39764bbd4a2d3501404eb50fcc984de3a078f561764db5"
+    },
+    {
+      "path": "dotnet/LocalBrain.ClientHost/ContextAdmissionTrace.cs",
+      "origin": "client",
+      "eol": "exact",
+      "sha256": "0e3d431e5dcd893601ac127504675a567ad1c81394d68cc7ba2167d1fa293021"
+    },
+    {
+      "path": "dotnet/LocalBrain.ClientHost/ContinueContextMemory.cs",
+      "origin": "client",
+      "eol": "exact",
+      "sha256": "2c8306bab8a160651f09eb00648d735aeea413eebb270c321e2dea7ebcebed27"
+    },
+    {
+      "path": "dotnet/LocalBrain.ClientHost/ContinueManagedRouting.cs",
+      "origin": "client",
+      "eol": "exact",
+      "sha256": "314ca7e6c235a46d08f7da644df5a5562a57dfdfee3d6429de0dab907c54e004"
+    },
+    {
+      "path": "dotnet/LocalBrain.ClientHost/DecisionProposalMcp.cs",
+      "origin": "client",
+      "eol": "exact",
+      "sha256": "4ed9f53e4e1ae1022e99acd717143cefb77d526b8454c64c195bd811a3975b8b"
+    },
+    {
+      "path": "dotnet/LocalBrain.ClientHost/GatewayClient.cs",
+      "origin": "overlay",
+      "sha256": "d01a7028babe9ee69727c687735c91a4260aba118508d63128b2a1531d7dbcd3"
+    },
+    {
+      "path": "dotnet/LocalBrain.ClientHost/LocalBrain.ClientHost.csproj",
+      "origin": "overlay",
+      "sha256": "92cf79e3829f8c6179f227b6ab13c8a0f79c51ee314ee93c5526fb24fe19e427"
+    },
+    {
+      "path": "dotnet/LocalBrain.ClientHost/McpServer.cs",
+      "origin": "client",
+      "eol": "exact",
+      "sha256": "97b88045e2ee5e49b7e61f0c48530d62411231b6a02e6d7c123702e2f5ec8afb"
+    },
+    {
+      "path": "dotnet/LocalBrain.ClientHost/McpStdio.cs",
+      "origin": "client",
+      "eol": "exact",
+      "sha256": "0b315f1c546fa45954872df5c1d4c30ad394cc10098b5e0c9eb6cf55c38ce407"
+    },
+    {
+      "path": "dotnet/LocalBrain.ClientHost/Ocr/OcrCommands.cs",
+      "origin": "overlay",
+      "sha256": "6d6bf327e593c96fac59d1f7003f788d67dada28699e3188f96bad601fa68eb3"
+    },
+    {
+      "path": "dotnet/LocalBrain.ClientHost/Ocr/OcrConfig.cs",
+      "origin": "overlay",
+      "sha256": "9d6c63c1a38fd60b50065a7023d2e4c2c84c57bd93caf9a3fddc225e4319a162"
+    },
+    {
+      "path": "dotnet/LocalBrain.ClientHost/Ocr/OcrJobStore.cs",
+      "origin": "overlay",
+      "sha256": "b3656fe4f405ed188b6bc4f79a1d016aaaa365000a3d232489f010c45ae5c91d"
+    },
+    {
+      "path": "dotnet/LocalBrain.ClientHost/Ocr/OcrPriority.cs",
+      "origin": "overlay",
+      "sha256": "35f7f291cac35eed290524ec14aff8c4851cbb3f01f6e32f066d03c21403d3ef"
+    },
+    {
+      "path": "dotnet/LocalBrain.ClientHost/Ocr/OcrResources.cs",
+      "origin": "overlay",
+      "sha256": "94b241947fab53066687cdbcfa42b5074691ae4e6e69bde15af34e13bab2be57"
+    },
+    {
+      "path": "dotnet/LocalBrain.ClientHost/Ocr/OcrSandbox.cs",
+      "origin": "overlay",
+      "sha256": "53c48d64f17211e8228149128511c01c0edee3e945d67d2f77737e3214f7d679"
+    },
+    {
+      "path": "dotnet/LocalBrain.ClientHost/Ocr/OcrScheduler.cs",
+      "origin": "overlay",
+      "sha256": "a2d60263762d34c8645b16d050754a1cb6e8f8c37506d521b72c5dcea421e72c"
+    },
+    {
+      "path": "dotnet/LocalBrain.ClientHost/Ocr/OcrWorkerProcess.cs",
+      "origin": "overlay",
+      "sha256": "5441dc75edb04fe5ceed651c445bf1396b0594a6bf2ace540f8aab28867c1744"
+    },
+    {
+      "path": "dotnet/LocalBrain.ClientHost/Program.cs",
+      "origin": "overlay",
+      "sha256": "8090fccc6f8a685f4a1d2d01e7c0e22cc1fdac1a144e238f945a32f8109ce596"
+    },
+    {
+      "path": "dotnet/LocalBrain.ClientHost/ProjectAllowlist.cs",
+      "origin": "client",
+      "eol": "exact",
+      "sha256": "52fc732e9584dd19df67061ac1c1e491dcf0c1005d8929fa1584544b321a6861"
+    },
+    {
+      "path": "dotnet/LocalBrain.ClientHost/Properties/AssemblyInfo.cs",
+      "origin": "client",
+      "eol": "exact",
+      "sha256": "c202e8ab3d44a1fede7a9d15077e8bdcba2bdbd909ac62d1fcd31b266a42ee06"
+    },
+    {
+      "path": "dotnet/LocalBrain.ClientHost/ReviewRunner.cs",
+      "origin": "overlay",
+      "sha256": "db2e2e576688bad34a2358aa82bf9d2813546f1608ffc60ebbbf5d43236c9eb2"
+    },
+    {
+      "path": "dotnet/LocalBrain.ClientHost/Slack/SlackAdoption.cs",
+      "origin": "client",
+      "eol": "exact",
+      "sha256": "c3e3fff3d48c4890512346988c190280b0d38468316006cb069f8db0bc0edca9"
+    },
+    {
+      "path": "dotnet/LocalBrain.ClientHost/Slack/SlackApi.cs",
+      "origin": "overlay",
+      "sha256": "52cdb824cdf51f1edb686fb153d568295911fea0aa33a2867dd430e382ef34ab"
+    },
+    {
+      "path": "dotnet/LocalBrain.ClientHost/Slack/SlackApplicationWorker.cs",
+      "origin": "client",
+      "eol": "exact",
+      "sha256": "b2098e6e3bf170baaf6488db2f582fc40a74356840413ce1e685556bc6f0245c"
+    },
+    {
+      "path": "dotnet/LocalBrain.ClientHost/Slack/SlackApprovalWeb.cs",
+      "origin": "client",
+      "eol": "exact",
+      "sha256": "9d88ef3bc57956d91e2ff2e98d259777baa662e748be63565a5f70a3f59ab0cb"
+    },
+    {
+      "path": "dotnet/LocalBrain.ClientHost/Slack/SlackCommands.cs",
+      "origin": "overlay",
+      "sha256": "5eb15727c6f07a23b68437b748d16b357ed7e426c0f4ead2804ad6bce0f1fa02"
+    },
+    {
+      "path": "dotnet/LocalBrain.ClientHost/Slack/SlackContracts.cs",
+      "origin": "overlay",
+      "sha256": "8bccc6030e839676df4b7f405d16a989333a0c87ac41a3d494251bd4f4efe7f7"
+    },
+    {
+      "path": "dotnet/LocalBrain.ClientHost/Slack/SlackConversation.cs",
+      "origin": "overlay",
+      "sha256": "a38c61ff75625f70c76ba6f555d1af7767d943568f5d41fef4c451e49898be6d"
+    },
+    {
+      "path": "dotnet/LocalBrain.ClientHost/Slack/SlackFileResults.cs",
+      "origin": "overlay",
+      "sha256": "5da952a100bde0c28269adc250cb2c54ccb0c86769599259e49c78db5a4c47c4"
+    },
+    {
+      "path": "dotnet/LocalBrain.ClientHost/Slack/SlackInferenceProgress.cs",
+      "origin": "overlay",
+      "sha256": "e665cdfd9d86df8d052ac4ddb5c0b3e9ff7b44364adb60a163ba923c44bd41af"
+    },
+    {
+      "path": "dotnet/LocalBrain.ClientHost/Slack/SlackOcrArtifacts.cs",
+      "origin": "overlay",
+      "sha256": "b64f5701646ca7fd56ea45a842abe0d0794d84d0d0501b358706a2a0a40ae0e5"
+    },
+    {
+      "path": "dotnet/LocalBrain.ClientHost/Slack/SlackOcrMarkdown.cs",
+      "origin": "overlay",
+      "sha256": "31d11519de1aad805f33e6e0a30634d34a341b4b05adba4228372cc4684931f4"
+    },
+    {
+      "path": "dotnet/LocalBrain.ClientHost/Slack/SlackPasswordAuth.cs",
+      "origin": "client",
+      "eol": "exact",
+      "sha256": "5b298d7e76042c42ef4fee5e8e0abd20edc4ebcd1cdd987852948cd959d2b881"
+    },
+    {
+      "path": "dotnet/LocalBrain.ClientHost/Slack/SlackProcessing.cs",
+      "origin": "overlay",
+      "sha256": "b07c61663a5122a45fcf3b835fea54c6e12af9f86b77236ea706708062b218f7"
+    },
+    {
+      "path": "dotnet/LocalBrain.ClientHost/Slack/SlackRemoteOcr.cs",
+      "origin": "client",
+      "eol": "exact",
+      "sha256": "7a059b56416eb6324e6dd6910879f09cf0d9089f4dac0ed75bef9b77b392a508"
+    },
+    {
+      "path": "dotnet/LocalBrain.ClientHost/Slack/SlackReplyFormat.cs",
+      "origin": "overlay",
+      "sha256": "d3d2246a5b6b68813fb597a49223102eb66126e529ffb3ca2bb2179454abafd2"
+    },
+    {
+      "path": "dotnet/LocalBrain.ClientHost/Slack/SlackSocket.cs",
+      "origin": "overlay",
+      "sha256": "0933d551d74ea6d2ce239ff1204d13bdbe8aa9cdda0f1a6eefd08e089a366584"
+    },
+    {
+      "path": "dotnet/LocalBrain.ClientHost/Slack/SlackStore.cs",
+      "origin": "overlay",
+      "sha256": "12861a84dc73e6564d1450cf29baaedb0120e50e348c629613c75623d3d199cf"
+    },
+    {
+      "path": "dotnet/LocalBrain.ClientHost/SlackLocalTls.cs",
+      "origin": "overlay",
+      "sha256": "af0e9631b1d9a2dd1666d6192654bac6186d9c06b1fbdb041256d6cc36f92ae6"
+    },
+    {
+      "path": "dotnet/LocalBrain.ClientHost/WorkLoopSupervisor.cs",
+      "origin": "client",
+      "eol": "exact",
+      "sha256": "0f2105bb40c03ca3ac04e9cfb5a5d84775ca0e2aaf5d81e248f6774dba3cebf3"
+    },
+    {
+      "path": "pi-v3/agent/host-task-driver.py",
+      "origin": "client",
+      "eol": "exact",
+      "sha256": "58122487434998fe602c41338c6560c469585e35cb227f4ad4bc66b249678461"
+    },
+    {
+      "path": "pi-v3/agent/localbrain-settings.json",
+      "origin": "client",
+      "eol": "exact",
+      "sha256": "6e639f911568dbb01f903733b116ccb9a9b9af1c921596e8b1db15da64858426"
+    },
+    {
+      "path": "pi-v3/agent/run-isolated.py",
+      "origin": "client",
+      "eol": "exact",
+      "sha256": "e2bdbe7bb3e99d9ea74d646aa6ee287c01d1fd61f5f4a8cd0f0397615e168252"
+    },
+    {
+      "path": "pi-v3/bridge/model_bridge.py",
+      "origin": "client",
+      "eol": "exact",
+      "sha256": "22140b4293113753b865a98ed64a02cbf9c29e9f0b43b71402b1899236894553"
+    },
+    {
+      "path": "pi-v3/bridge/seed_workspace.py",
+      "origin": "client",
+      "eol": "exact",
+      "sha256": "63a532a400afd062661f9afe809ba922855b77df59037e86d0326b5df007d9ab"
+    },
+    {
+      "path": "scripts/context-telemetry.mjs",
+      "origin": "client",
+      "eol": "exact",
+      "sha256": "cfc807daa43512a2d2470722bbaff4028ab1cd65cf9fec431d0a5b06169309c5"
+    },
+    {
+      "path": "scripts/context-tokenizer.py",
+      "origin": "client",
+      "eol": "exact",
+      "sha256": "46c742d9e2f7a236cef51a332464ecc5eafefc94f9c28bef7b9cdba60cc37ff5"
+    },
+    {
+      "path": "scripts/host-command-worker.py",
+      "origin": "overlay",
+      "sha256": "6e9f8757b0e852c4ff8ef839c619b4a8d4058d464584208292fa802af4cddbd5"
+    },
+    {
+      "path": "scripts/host-file-tools.mjs",
+      "origin": "client",
+      "eol": "exact",
+      "sha256": "281911408f5823a8b002716dd5d55bd4ab9163af96fa7e54edd7be4ba8562b20"
+    },
+    {
+      "path": "scripts/host-request.mjs",
+      "origin": "client",
+      "eol": "exact",
+      "sha256": "8f13698cc8eb7acfdd0ce07d7300873e8e8ae311f61dd6760d6c91ca3b877baa"
+    },
+    {
+      "path": "scripts/localbrain-policy.mjs",
+      "origin": "client",
+      "eol": "exact",
+      "sha256": "8992768dc6028bf838ae15e36f2360eef95402e15c564ea1e23c5c27ebe4c0b4"
+    },
+    {
+      "path": "scripts/localbrain-provider.js",
+      "origin": "client",
+      "eol": "exact",
+      "sha256": "88325483ed35f79fd0530f33f8b663c87d40e05c4dcfd0bd8fae48b157236f67"
+    },
+    {
+      "path": "scripts/qwen-chat-template.jinja",
+      "origin": "client",
+      "eol": "exact",
+      "sha256": "c3cf9e34abf4f9e36c2d72165aa9c132d3e2a725b6c2586aaa3a8af9d7a81041"
+    },
+    {
+      "path": "tools/ocr/dependencies.lock.json",
+      "origin": "overlay",
+      "sha256": "3228662d8574d71a7cff001312a12602788e1f0ffc7087f5a405f251ece5e0e2"
+    },
+    {
+      "path": "tools/ocr/licenses/PaddleOCR-LICENSE.txt",
+      "origin": "overlay",
+      "sha256": "3840c5c0c61c294264d2dd77b8777be6ddd90121ef4e0e64abcd22edea581d6e"
+    },
+    {
+      "path": "tools/ocr/licenses/RapidOCR-LICENSE.txt",
+      "origin": "overlay",
+      "sha256": "3e0af25fdd06aa9586ae97adb00ea927ebe5a3805ac77d2d3a81ce5f55693333"
+    },
+    {
+      "path": "tools/ocr/licenses/manifest.json",
+      "origin": "overlay",
+      "sha256": "48a249698d99eabc3bde60db8959d3ca5ee1a8e020b7c7cdaebbe1e4d3d214a3"
+    },
+    {
+      "path": "tools/ocr/local_ocr_worker.py",
+      "origin": "overlay",
+      "sha256": "7051f081fb836a7abed24f1a9429dde34c650baaaf5a61d73dcf972c95203de5"
+    },
+    {
+      "path": "tools/ocr/models.lock.json",
+      "origin": "overlay",
+      "sha256": "9ff946f12ffb829ba32a93b6c9a5100a55d6c63cdb686b88e522fcafa99d1683"
+    },
+    {
+      "path": "tools/ocr/requirements-win-py312.lock",
+      "origin": "overlay",
+      "sha256": "892abf5fcd0bc504fb8d8b75c31671371dc416ab4008f61e2ca20dcef9ce8711"
+    },
+    {
+      "path": "tools/ocr/result.schema.json",
+      "origin": "overlay",
+      "sha256": "9c7220912e5cc572f87b8fe330ae4e0c24bafbb0d4b5476acd682bbdf19988f8"
+    }
+  ]
+}

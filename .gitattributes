@@ -2,3 +2,6 @@
 deployment/asset-inventory/**/*.py -text whitespace=cr-at-eol,-blank-at-eof
 deployment/PAIR-IO-23/*.py -text whitespace=cr-at-eol,-blank-at-eof
 deployment/engine-owner/*.py -text whitespace=cr-at-eol,-blank-at-eof
+
+# The PC70 ClientHost overlay reproduces the deployed source bytes.
+integrations/pc70-slack-ocr/overlay/** -text whitespace=cr-at-eol,-blank-at-eof

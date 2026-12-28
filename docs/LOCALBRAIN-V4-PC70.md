@@ -17,7 +17,7 @@
 [構成とモデル資産の参照目録](../config/qwen4-pc70.example.json) は運転実績の記録です。設定値はハードウェアとレビュー済みの実行プロファイルに依存します。新しい環境の承認や資源の自動測定に使うファイルではありません。
 
 - ブラウザ Chat は既存の共有履歴とOCRを使えます。旧Slack承認リンクは廃止済みです。
-- Slack ではPC70が画像の受信、OCR、Qwen4補正、元スレッドへの返却を担当します。OCR専用運用の権限と宛先はローカルで管理します。
+- Slack ではPC70が画像の受信、OCR、Qwen4補正、元スレッドへの返却を担当します。OCR専用運用の権限と宛先はローカルで管理します。 LocalLLM_Client由来の受信部の整合とビルドは [PC70 Slack OCR受信ホスト](../integrations/pc70-slack-ocr/README.md) を参照してください。
 - PC70のContinueはループバックの /local-editor/v1/ を使用します。既存の config/private-site.json に qwen4_local_editor_token_sha256 を設定した場合だけ接続できます。値は手元の高エントロピーBearerのSHA-256です。平文BearerはContinueの本人用設定に保存します。
 - PC73のContinueは既存のBridgeと相互TLSでFrontへ接続します。実機切替にはPC73側のQwen4対応Bridgeが必要です。
 
