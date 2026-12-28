@@ -1,0 +1,32 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <PropertyGroup>
+    <OutputType>Exe</OutputType>
+    <TargetFramework>net10.0</TargetFramework>
+    <ImplicitUsings>enable</ImplicitUsings>
+    <Nullable>enable</Nullable>
+    <InvariantGlobalization>true</InvariantGlobalization>
+    <AssemblyName>localbrain</AssemblyName>
+  </PropertyGroup>
+  <ItemGroup>
+    <None Update="Confirm-DecisionReaffirmation.ps1" CopyToOutputDirectory="PreserveNewest" />
+    <None Update="Confirm-TaskCommands.ps1" CopyToOutputDirectory="PreserveNewest" />
+    <None Include="../../scripts/host-command-worker.py" Link="scripts/host-command-worker.py" CopyToOutputDirectory="PreserveNewest" />
+    <None Include="../../scripts/host-request.mjs" Link="scripts/host-request.mjs" CopyToOutputDirectory="PreserveNewest" />
+    <None Include="../../scripts/host-file-tools.mjs" Link="scripts/host-file-tools.mjs" CopyToOutputDirectory="PreserveNewest" />
+    <None Include="../../scripts/localbrain-provider.js" Link="scripts/localbrain-provider.js" CopyToOutputDirectory="PreserveNewest" />
+    <None Include="../../scripts/localbrain-policy.mjs" Link="scripts/localbrain-policy.mjs" CopyToOutputDirectory="PreserveNewest" />
+    <None Include="../../pi-v3/agent/localbrain-settings.json" Link="scripts/pi-settings.json" CopyToOutputDirectory="PreserveNewest" />
+    <None Include="../../scripts/context-telemetry.mjs" Link="scripts/context-telemetry.mjs" CopyToOutputDirectory="PreserveNewest" />
+    <None Include="../../scripts/context-tokenizer.py" Link="scripts/context-tokenizer.py" CopyToOutputDirectory="PreserveNewest" />
+    <None Include="../../scripts/qwen-chat-template.jinja" Link="scripts/qwen-chat-template.jinja" CopyToOutputDirectory="PreserveNewest" />
+    <None Include="../../pi-v3/agent/host-task-driver.py" Link="pi-v3/agent/host-task-driver.py" CopyToOutputDirectory="PreserveNewest" />
+    <None Include="../../pi-v3/agent/run-isolated.py" Link="pi-v3/agent/run-isolated.py" CopyToOutputDirectory="PreserveNewest" />
+    <None Include="../../pi-v3/bridge/seed_workspace.py" Link="pi-v3/bridge/seed_workspace.py" CopyToOutputDirectory="PreserveNewest" />
+    <None Include="../../pi-v3/bridge/model_bridge.py" Link="pi-v3/bridge/model_bridge.py" CopyToOutputDirectory="PreserveNewest" />
+  </ItemGroup>
+  <ItemGroup>
+    <FrameworkReference Include="Microsoft.AspNetCore.App" />
+    <PackageReference Include="Microsoft.Data.Sqlite" Version="10.0.0" />
+    <PackageReference Include="SQLitePCLRaw.bundle_e_sqlite3" Version="3.0.5" />
+  </ItemGroup>
+</Project>

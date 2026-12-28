@@ -541,7 +541,12 @@ class SlackService:
                             if index: prompt += '\nCANDIDATE:\n'+passes[0]
                             messages = [dict(role='user', content=prompt)]
                         phase = 'generation'
-                        generated = self.model(messages, limit, remaining, lease)
+                        bound = getattr(self.model, 'restricted', None)
+                        if bound is None:
+                            generated = self.model(messages, limit, remaining, lease)
+                        else:
+                            generated = bound(messages, limit, remaining, lease, value['request_id'],
+                                              value['session_id'], action, index)
                         if time.monotonic() >= end: lease.abort('deadline_exceeded')
                         lease.check()
                         phase = 'validation'
@@ -817,4 +822,3 @@ class SlackService:
             db.execute('INSERT INTO accepted VALUES (?,?,?)', (value['proposal_id'], row[1], canonical(approval).decode()))
             db.execute('INSERT INTO approvals VALUES (?,?,?,?,?)', (approval['approval_id'], approval['nonce'], value['request_id'], receipt_hash, canonical(result).decode()))
         return result
-

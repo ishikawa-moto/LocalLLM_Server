@@ -52,14 +52,27 @@ def verify(spec_path, spec_sha):
     if actual!=names|{'release-manifest.json'}:raise ValueError('release_inventory_drift')
     if not {'src/startup_gate.py','src/chat_service.py','src/control_gateway.py','chat-web/ocr.js'}<=names:
         raise ValueError('incomplete_release')
+    if 'inference' in spec:
+        required = {'src/qwen4_'+name+'.py' for name in
+                    ('codec','chat','frames','gateway','issuer','native','release','supervisor')}
+        required.add('deployment/qwen4_owner.py')
+        required.add('deployment/qwen4_chat_permit.py')
+        port = spec.get('qwen4_loopback_port')
+        if type(port) is not int or not 1024 <= port <= 65535:
+            raise ValueError('qwen4_port_unassigned')
+        if spec['inference'] != 'qwen4' or not required <= names:
+            raise ValueError('unrecognized_or_incomplete_inference_release')
     return spec,release,data
 
-def main():
+def main(*, qwen4_owner=None, asset_handles=None):
     p=argparse.ArgumentParser()
-    p.add_argument('--role',choices=('chat','gateway'),required=True)
+    p.add_argument('--role',choices=('chat','gateway','front'),required=True)
     p.add_argument('--spec',type=Path,required=True);p.add_argument('--spec-sha256',required=True)
     p.add_argument('--verify-only',action='store_true'); a=p.parse_args()
     spec,release,data=verify(a.spec,a.spec_sha256)
+    if qwen4_owner is not None and (a.role!='gateway' or spec.get('inference')!='qwen4'):
+        raise ValueError('owner_scope')
+    if a.role=='front' and spec.get('inference')!='qwen4':raise ValueError('front_profile')
     if a.verify_only:
         print(json.dumps(dict(status='ARTIFACTS_VERIFIED',source=spec['source_commit'],production_database_opened=False)))
         return
@@ -76,6 +89,76 @@ def main():
     for name in startup_gate.SCHEMAS:startup_gate.validate_schema(data/name)
     target=release/'src'/('chat_service.py' if a.role=='chat' else 'control_gateway.py')
     sys.argv=[str(target)]+(['--root',str(data)] if a.role=='chat' else [])
+    if spec.get('inference') == 'qwen4':
+        from qwen4_codec import load_codec
+        if a.role in ('chat','front'):
+            # Load the signing component only in the independently started Chat process.
+            dep = release/'deployment'
+            names = ('qwen4_gateway_entry','qwen4_windows_runtime','qwen4_owner',
+                     'qwen4_runtime_owner','qwen4_chat_permit')
+            if any(name in sys.modules for name in names):
+                raise ValueError('publisher_module_collision')
+            raw = safe(release/'release-manifest.json').read_bytes()
+            if digest(raw) != spec['manifest_sha256']:
+                raise ValueError('manifest_drift')
+            files = {x['path']:x['sha256'] for x in json.loads(raw)['files']}
+            sys.path.insert(0,str(dep))
+            try:
+                from qwen4_gateway_entry import verify_runtime_profile
+                from qwen4_chat_permit import open_publisher
+                for name in names:
+                    path = dep/(name+'.py')
+                    if (Path(sys.modules[name].__file__) != path or
+                            digest(safe(path).read_bytes()) != files['deployment/'+path.name]):
+                        raise ValueError('publisher_origin')
+                publisher = open_publisher(spec, release, data, files, verify_runtime_profile(release, files))
+            finally:
+                sys.path.remove(str(dep))
+            import chat_service
+            if a.role=='front':
+                from front import serve
+                return serve(load_codec(),publisher)
+            return chat_service.main(qwen4_codec=load_codec(), publisher=publisher)
+        if qwen4_owner is None:
+            raise ValueError('dedicated_qwen4_owner_required')
+        from qwen4_release import ReviewedAuthority, DATABASE
+        from control_gateway import qwen4_server
+        if not all(callable(getattr(qwen4_owner,k,None)) for k in ('available','permit','prepare')):
+            raise ValueError('incomplete_native_owner')
+        import importlib.util
+        owner_file = release/'deployment/qwen4_owner.py'
+        mod = importlib.util.spec_from_file_location('qwen4_owner',owner_file)
+        if 'qwen4_owner' in sys.modules:
+            raise ValueError('duplicate_owner_module')
+        owner_module = importlib.util.module_from_spec(mod)
+        sys.modules[mod.name] = owner_module
+        mod.loader.exec_module(owner_module)
+        if asset_handles is None:
+            raise ValueError('asset_owner_required')
+        qwen4_owner.initialize(asset_handles)
+        owner = owner_module.DeploymentOwner(data/DATABASE,spec['manifest_sha256'],qwen4_owner)
+        authority = ReviewedAuthority(owner,spec['manifest_sha256'])
+        with qwen4_server(load_codec(),authority) as server:
+            return server.serve_forever()
     runpy.run_path(str(target),run_name='__main__')
 
-if __name__=='__main__':main()
+
+def bind_windowless_streams():
+    if sys.executable.casefold().endswith('pythonw.exe'):
+        import os
+        from pathlib import Path
+        deployment = Path(__file__).resolve().parents[2]
+        log = deployment / ('front-windowless.log' if 'front' in sys.argv else 'chat-windowless.log')
+        stream = None
+        if sys.stdout is None or sys.stderr is None:
+            stream = log.open('a', encoding='utf-8', errors='backslashreplace', buffering=1)
+        if sys.stdout is None:
+            sys.stdout = stream
+        if sys.stderr is None:
+            sys.stderr = stream
+        if sys.stdin is None:
+            sys.stdin = open(os.devnull, encoding='utf-8')
+
+if __name__=='__main__':
+    bind_windowless_streams()
+    main()

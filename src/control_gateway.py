@@ -12,6 +12,7 @@ import re
 import socket
 import sqlite3
 import ssl
+import hmac
 import subprocess
 import threading
 import time
@@ -513,7 +514,7 @@ class LifecycleController:
 
 
 CONFIG = GatewayConfig()
-CONTROLLER = LifecycleController(CONFIG)
+CONTROLLER = None if startup_gate.qwen4_bound() else LifecycleController(CONFIG)
 
 
 def resource_status(for_start: bool = False) -> dict:
@@ -584,7 +585,7 @@ class Handler(BaseHTTPRequestHandler):
     protocol_version = "HTTP/1.1"; server_version = "LocalBrainGateway/2"
     def log_message(self, fmt, *args):
         # Do not put restricted route/query identifiers into ordinary access logs.
-        if self.path.startswith(("/v1/slack", "/v1/chat-ocr")): return
+        if self.path.startswith(("/v1/slack", "/v1/chat-ocr", "/v4/qwen4/restricted/")): return
         print(f"{self.client_address[0]} {fmt % args}", flush=True)
     def allowed(self) -> bool:
         cert = self.connection.getpeercert(); allowed = self.client_address[0] in CONFIG.allowed_ips and bool(cert)
@@ -604,8 +605,19 @@ class Handler(BaseHTTPRequestHandler):
         if not self.allowed(): return self.send_json(403, {"error": "client denied"})
         if self.path == '/v1/chat-ocr/readiness': return self.ocr_readiness()
         if startup_gate.enabled() and not startup_gate.opened():
+            if (self.path == '/v4/qwen4/health' and self.client_address[0] == LOOPBACK
+                    and startup_gate.qwen4_bound() and getattr(self.server, 'qwen4', None) is not None):
+                result = startup_gate.metadata('gateway')
+                if result['status'] == 'ACTIVATION_HELD':
+                    return self.send_json(200, dict(result, ready_for_request=False))
+                return self.send_json(503, {'error':'activation_changed'})
             if self.path == '/health': return self.send_json(200,startup_gate.metadata('gateway'))
             return self.send_json(503,{'error':'activation_held'})
+        if self.path == '/v4/qwen4/health':
+            if self.client_address[0] != LOOPBACK: return self.send_json(403, {'error':'local_only'})
+            adapter = getattr(self.server, 'qwen4', None)
+            if adapter is None: return self.send_json(503, {'error':'qwen4_unbound'})
+            return self.send_json(200, adapter.health())
         if startup_gate.enabled(): CONTROLLER.refresh_after_activation()
         if self.path.startswith("/v1/chat-ocr"): return self.chat_ocr_request()
         if self.path.startswith("/v1/slack"): return self.slack_request()
@@ -632,11 +644,16 @@ class Handler(BaseHTTPRequestHandler):
     def do_POST(self):
         if not self.allowed(): return self.send_json(403, {"error": "client denied"})
         if not startup_gate.opened(): return self.send_json(503,{'error':'activation_held'})
-        if startup_gate.enabled(): CONTROLLER.refresh_after_activation()
+        if startup_gate.enabled() and not self.path.startswith('/v4/qwen4/'): CONTROLLER.refresh_after_activation()
         if self.path.startswith("/v1/chat-ocr"): return self.chat_ocr_request()
         if self.path.startswith("/v1/slack"): return self.slack_request()
         if self.headers.get("X-LocalBrain-Data-Class") == "slack_restricted":
             return self.send_json(403, {"error":"restricted_route_required"})
+        if self.path.startswith('/v4/qwen4/'):
+            if self.client_address[0] != LOOPBACK: return self.send_json(403, {'error':'local_only'})
+            adapter = getattr(self.server, 'qwen4', None)
+            if adapter is None: return self.send_json(503, {'error':'qwen4_unbound'})
+            return adapter.handle(self)
         if self.path == "/v1/control/cancel":
             try:
                 value = json.loads(self.body())
@@ -665,6 +682,8 @@ class Handler(BaseHTTPRequestHandler):
             if not resources["accepting_jobs"]: return self.send_json(503, {"error":"RAM usage exceeds configured limit", "resources":resources})
             critic = self.path in critic_routes
             return self.proxy_internal(site_port('proxy'), (critic_routes if critic else model_routes)[self.path], model=True, critic=critic)
+        return self.brain_request()
+    def brain_request(self):
         apply_routes = {"/v1/brain/apply-decision":"/apply/decision", "/v1/brain/apply-human-decision":"/apply/human-decision", "/v1/brain/apply-supersede":"/apply/supersede",
                         "/v1/brain/apply-merge":"/apply/merge", "/v1/brain/apply-snapshot":"/apply-snapshot"}
         if self.path in apply_routes:
@@ -777,7 +796,12 @@ class Handler(BaseHTTPRequestHandler):
             if self.headers.get("Content-Type"): headers["Content-Type"] = self.headers["Content-Type"]
             context = CONTROLLER.job(request_id, role=role, metadata=metadata) if model else contextlib.nullcontext()
             with context:
-                CONTROLLER.ensure_base(); connection = http.client.HTTPConnection(LOOPBACK, port, timeout=900)
+                if startup_gate.qwen4_bound():
+                    if model or port != site_port('brain'):
+                        raise RuntimeError('wrong_service')
+                else:
+                    CONTROLLER.ensure_base()
+                connection = http.client.HTTPConnection(LOOPBACK, port, timeout=900)
                 try:
                     if model:
                         CONTROLLER.register_connection(request_id, connection)
@@ -804,6 +828,89 @@ class Handler(BaseHTTPRequestHandler):
                 self.send_json(503, {"error":"LocalBrain request failed", "cause":type(exc).__name__, "request_id":request_id,
                                      "timestamp":utc_now(), "retry":not critic, "log":str(LOG)})
         finally: self.close_connection = True
+
+
+class Qwen4Handler(Handler):
+    """Browser-only local listener. No legacy manager, start, proxy or update routes."""
+    timeout = 30
+
+    def do_GET(self):
+        if self.path == '/v4/qwen4/activity':
+            if self.client_address[0]!=LOOPBACK or not self.allowed():
+                return self.send_json(403, {'error':'client denied'})
+            try:
+                result = dict(startup_gate.metadata('gateway'), **self.server.qwen4.activity())
+            except Exception:
+                return self.send_json(503, {'error':'activity_unknown'})
+            return self.send_json(200, result)
+        if self.path != '/v4/qwen4/health':
+            return self.send_json(404, {'error':'not_found'})
+        return super().do_GET()
+
+    def do_POST(self):
+        if self.path=='/v4/qwen4/editor/completions':
+            if (self.client_address[0]!=LOOPBACK or not self.allowed() or
+                not self.server.local_peer or not hmac.compare_digest(
+                    self.connection.getpeercert(binary_form=True) or b'',self.server.local_peer)
+                or 'X-LocalBrain-Data-Class' in self.headers or not startup_gate.opened()):
+                return self.send_json(403,{'error':'editor_denied'})
+            with self.server.qwen4.admission.enter() as allowed:
+                if not allowed:return self.send_json(503,{'error':'held'})
+                return self.server.qwen4.handle(self,editor=True)
+        if self.path in ('/v4/qwen4/restricted/completions','/v4/qwen4/restricted/cancel'):
+            if (self.client_address[0] != LOOPBACK or not self.allowed() or
+                not self.server.local_peer or not hmac.compare_digest(
+                    self.connection.getpeercert(binary_form=True) or b'',self.server.local_peer) or
+                self.headers.get_all('X-LocalBrain-Data-Class',[]) != ['slack_restricted'] or
+                not startup_gate.opened()):
+                return self.send_json(403,{'error':'restricted_denied'})
+            if self.path.endswith('/cancel'):
+                return self.server.qwen4.handle(self,restricted=True)
+            with self.server.qwen4.admission.enter() as allowed:
+                if not allowed:
+                    return self.send_json(503,{'error':'admission_held'})
+                return self.server.qwen4.handle(self,restricted=True)
+        if self.headers.get_all('X-LocalBrain-Data-Class',[]):
+            return self.send_json(403,{'error':'wrong_class'})
+        if self.path not in ('/v4/qwen4/chat/completions','/v4/qwen4/cancel'):
+            return self.send_json(404, {'error':'not_found'})
+        with self.server.qwen4.admission.enter() as allowed:
+            if not allowed:
+                return self.send_json(503, {'error':'admission_held'})
+            return super().do_POST()
+
+
+def qwen4_server(codec, authority):
+    if not startup_gate.qwen4_bound():
+        raise ValueError('qwen4_activation_required')
+    from qwen4_native import NativeOwner
+    from qwen4_gateway import Endpoint
+    from qwen4_issuer import BrowserIssuer
+    from qwen4_supervisor import Supervisor
+    context = ssl.create_default_context(ssl.Purpose.CLIENT_AUTH)
+    context.load_cert_chain(TLS/'server.pem', TLS/'server-key.pem')
+    context.load_verify_locations(TLS/'ca.pem')
+    context.verify_mode = ssl.CERT_REQUIRED
+    database = ROOT/'runtime/qwen4-once.sqlite3'
+    supervisor = Supervisor(BrowserIssuer(database,authority))
+    endpoint = Endpoint(database,codec,NativeOwner(codec,supervisor))
+    port = startup_gate.qwen4_port()
+    if port in (CONFIG.port, site_port('gateway'), site_port('chat')):
+        raise ValueError('qwen4_port_collision')
+    server = ThreadingHTTPServer((LOOPBACK, port),Qwen4Handler,bind_and_activate=False)
+    server.daemon_threads = False
+    try:
+        server.qwen4 = endpoint
+        server.local_peer = ssl.PEM_cert_to_DER_cert(
+            startup_gate.safe(TLS/'client.pem').read_text(encoding='ascii'))
+        server.socket = context.wrap_socket(server.socket,server_side=True,do_handshake_on_connect=False)
+        server.socket.settimeout(30)
+        server.server_bind()
+        server.server_activate()
+        return server
+    except BaseException:
+        server.server_close()
+        raise
 
 
 def pending_librarian_items() -> int:
@@ -834,6 +941,8 @@ def idle_watch() -> None:
 
 def main() -> None:
     global CONTROLLER
+    if startup_gate.qwen4_bound():
+        raise ValueError('legacy_manager_disabled')
     CONTROLLER = LifecycleController(CONFIG, journal_path=JOBS)
     server = ThreadingHTTPServer((ANY_ADDRESS, CONFIG.port), Handler); server.daemon_threads = True
     from slack_gateway import SlackService, LoopbackModel

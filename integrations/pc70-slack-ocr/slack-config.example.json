@@ -1,0 +1,13 @@
+{
+  "enabled": false,
+  "root": "__PRIVATE_PC70_SLACK_STATE_DIRECTORY__",
+  "teamId": "__SLACK_WORKSPACE_ID__",
+  "channelId": "__SLACK_CHANNEL_ID__",
+  "botUserId": "__LOCALBRAIN_BOT_USER_ID__",
+  "appTokenFile": "__PROTECTED_APP_TOKEN_FILE__",
+  "botTokenFile": "__PROTECTED_BOT_TOKEN_FILE__",
+  "returnFileResults": true,
+  "allowSharedThreads": true,
+  "remoteOcr": false,
+  "localGatewayLoopback": true
+}

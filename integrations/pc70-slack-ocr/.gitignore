@@ -1,0 +1,6 @@
+# Operator files are provided only in the protected installation directory.
+/clientsettings.json
+/slack-config.json
+/ocr-config.json
+/pins.json
+/assembled/
