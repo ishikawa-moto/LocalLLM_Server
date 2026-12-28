@@ -1,0 +1,4 @@
+# These reviewed modules are loaded by exact SHA-256. Preserve their bytes.
+deployment/asset-inventory/**/*.py -text whitespace=cr-at-eol,-blank-at-eof
+deployment/PAIR-IO-23/*.py -text whitespace=cr-at-eol,-blank-at-eof
+deployment/engine-owner/*.py -text whitespace=cr-at-eol,-blank-at-eof

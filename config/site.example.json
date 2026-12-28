@@ -23,5 +23,7 @@
   "embedding_port": "__EMBEDDING_PORT__",
   "gateway_port": "__GATEWAY_PORT__",
   "bridge_port": "__BRIDGE_PORT__",
-  "smb_port": "__SMB_PORT__"
+  "smb_port": "__SMB_PORT__",
+  "qwen4_model_root": "",
+  "qwen4_local_editor_token_sha256": ""
 }

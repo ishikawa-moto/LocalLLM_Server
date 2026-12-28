@@ -7,8 +7,11 @@ import datetime as dt
 import hashlib
 import json
 import os
+import re
 import sqlite3
 import time
+import threading
+from contextlib import contextmanager
 from pathlib import Path
 
 _binding = None
@@ -63,10 +66,111 @@ def configure(spec, spec_sha):
     global _binding, _spec_sha
     if _binding is not None: raise ValueError('gate_already_bound')
     root = safe(spec['data_root'])
-    if set(spec['databases']) != set(SCHEMAS): raise ValueError('database_binding_incomplete')
+    extra = {}
+    if spec.get('inference') == 'qwen4':
+        from qwen4_release import DATABASE, DDL
+        extra[DATABASE] = {
+            'browser_claim': ('request_id','operation','wire','release_sha','state'),
+            'browser_release': ('operation','request_id','session_id','prompt_sha','wire','release_sha','expires','state'),
+            'qwen4_once': ('request_id','session_id','prompt_sha','state','answer_sha'),
+        }
+    if set(spec['databases']) != set(SCHEMAS) | set(extra): raise ValueError('database_binding_incomplete')
     for name, expected in spec['databases'].items():
         if identity(root/name) != expected: raise ValueError('database_identity_changed')
+    if extra:
+        SCHEMAS.update(extra)
+        REFERENCE_DDL[DATABASE] = DDL
     _binding, _spec_sha = spec, spec_sha
+
+def qwen4_bound():
+    return _binding is not None and _binding.get('inference') == 'qwen4'
+
+class Admission:
+    """One instance per process. Drain Chat before Gateway, keeping GO for final writes."""
+    def __init__(self, role):
+        if role not in ('chat','gateway','front'):
+            raise ValueError('role')
+        self.role = role
+        self.lock = threading.Lock()
+        self.held = False
+        self.pending = 0
+
+    def _refresh(self):
+        if not self.held and qwen4_bound():
+            marker = Path(_binding['activation_go']).with_name(_spec_sha+'.'+self.role+'.drain')
+            try:
+                safe(marker.parent)
+                try:
+                    marker.lstat()
+                except FileNotFoundError:
+                    return
+            except (OSError, ValueError):
+                pass
+            self.held = True
+
+    @contextmanager
+    def enter(self):
+        with self.lock:
+            self._refresh()
+            allowed = not self.held and opened()
+            if allowed:
+                self.pending += 1
+        try:
+            yield allowed
+        finally:
+            if allowed:
+                with self.lock:
+                    self.pending -= 1
+
+    @contextmanager
+    def settle(self):
+        # Only authenticated status, cancellation, and existing worker updates.
+        with self.lock:
+            self._refresh()
+            allowed = self.role=='front' and opened()
+            if allowed:self.pending+=1
+        try:yield allowed
+        finally:
+            if allowed:
+                with self.lock:self.pending-=1
+
+    def snapshot(self):
+        with self.lock:
+            self._refresh()
+            return dict(admission_fenced=self.held, active_requests=self.pending)
+
+def qwen4_port():
+    if not qwen4_bound():
+        raise ValueError('qwen4_not_bound')
+    port = _binding.get('qwen4_loopback_port')
+    if type(port) is not int or not 1024 <= port <= 65535:
+        raise ValueError('qwen4_port_unassigned')
+    return port
+
+
+def qwen4_slack_receiver():
+    if not qwen4_bound():
+        raise ValueError('qwen4_not_bound')
+    if 'qwen4_slack_receiver' not in _binding:
+        return None
+    receiver = _binding['qwen4_slack_receiver']
+    if type(receiver) is not dict or set(receiver) != {'owner', 'certificate_sha256', 'issuer_der_base64'}:
+        raise ValueError('slack_receiver_binding')
+    owner = receiver['owner']
+    pin = receiver['certificate_sha256']
+    if (type(owner) is not str or not re.fullmatch('[A-Za-z0-9._-]{1,80}', owner)
+            or type(pin) is not str or not re.fullmatch('[0-9a-f]{64}', pin)):
+        raise ValueError('slack_receiver_binding')
+    slack_authority()
+    return owner, pin
+
+def slack_authority():
+    import base64
+    encoded=_binding['qwen4_slack_receiver']['issuer_der_base64']
+    if type(encoded) is not str or not 128<=len(encoded)<=8192:
+        raise ValueError('slack_authority')
+    return base64.b64decode(encoded,validate=True)
+
 
 def enabled():
     if _binding is None and os.environ.get('LOCALBRAIN_GATE_REQUIRED'):

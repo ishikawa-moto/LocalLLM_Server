@@ -33,3 +33,12 @@ def site_port(service, root=None):
     if isinstance(port, bool) or not 0 < port <= 65535:
         raise ValueError('Configure ' + service + '_port in config/private-site.json')
     return port
+
+
+def qwen4_model_root(root=None):
+    """Path to reviewed local Qwen4 assets. Never download or resolve a default."""
+    value = site_value('qwen4_model_root', '', root)
+    folder = Path(value)
+    if not folder.is_absolute() or '..' in folder.parts or str(folder).startswith('\\\\'):
+        raise ValueError('Configure an absolute local qwen4_model_root in config/private-site.json')
+    return folder

@@ -95,3 +95,16 @@ private-*
 
 # Local operational receipts and private audit artifacts
 /output/
+
+# Qwen4 host-specific release inputs
+/deployment/qwen4-runtime.json
+/deployment/engine-scope.json
+/deployment/engine-owner/profile.json
+/deployment/engine-owner/projection.json
+/deployment/PAIR-IO-23/pair_auth.py
+/deployment/asset-inventory/G0-81-41/preflight.py
+/deployment/asset-inventory/g1-r224/load/nvml_identity.py
+/deployment/asset-inventory/r224-child/offline_owner.py
+/startup-spec.json
+/activation.json
+/release-manifest.json
